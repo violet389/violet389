@@ -4,7 +4,7 @@
 
 ## [PatchLoop · Python 代码修复智能体](https://github.com/violet389/patchloop)
 
-**一个运费边界错误，为什么要试两次？** 从失败的 pytest 用例定位 Python 函数，在独立副本中尝试补丁。第一份补丁引入两条回归，第二份通过全部测试。保留每次尝试的差异和日志供审查。
+**通过测试的补丁，为什么还会算错账？** 计费案例中，第一份通过原测试的补丁只通过了 1/5 项独立验收。将验收接入修复循环后，第 4 轮通过 5/5 项。[查看计费对照](https://github.com/violet389/patchloop/blob/main/validation-results.json) · [逐轮审查报告](https://github.com/violet389/patchloop/blob/main/billing-review.md)
 
 Python　/　LangGraph　/　AST　/　pytest　/　Docker
 
@@ -14,7 +14,7 @@ Python　/　LangGraph　/　AST　/　pytest　/　Docker
 
 ## [ITSupport Agent · 企业 IT 智能服务助手](https://github.com/violet389/itsupport-agent)
 
-**用户连续确认五次，如何只创建一张工单？** 通过多轮对话收集设备信息，结合知识库给出有出处的建议。转人工时先生成草稿，再由独立确认接口使用数据库事务保证重复请求返回同一工单号。
+**工单已送达，回执丢失怎么办？** 用户核对草稿后，工单和投递任务在同一事务提交。故障演练中，5 次并发确认只创建 1 张工单。模拟服务台收到 2 次投递，按事件 ID 去重后仅保存 1 条记录。[查看故障演练](https://github.com/violet389/itsupport-agent/blob/main/delivery-results.json) · [投递实现](https://github.com/violet389/itsupport-agent/blob/main/delivery.py)
 
 Python　/　FastAPI　/　LangGraph　/　BGE　/　FAISS　/　MCP　/　SQLite
 
