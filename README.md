@@ -6,6 +6,8 @@
 
 [查看提案与评审子图](https://github.com/violet389/patchloop/blob/main/team.py) · [查看单 Agent 与协作排序的离线对照](https://github.com/violet389/patchloop/blob/main/team-results.json)
 
+**评审前，候选里有正确答案吗？** 在 40 道 QuixBugs 公开题上，前 24 个候选包含参考实现的题数从 3 道增至 5 道。这项静态检查衡量生成范围。另用装箱案例跑完整流程，第一轮修复后通过 4/4 项测试。[逐题对照](https://github.com/violet389/patchloop#候选补丁覆盖率) · [装箱修复报告](https://github.com/violet389/patchloop/blob/main/batches-review.md)
+
 **两份补丁都通过了原测试，哪份才对？** 静态分析从公开断言中识别出两种可行的计费公式，找到能让它们分别输出 4 元和 5 元的输入。没有独立验收时暂停导出。有验收时，同一模糊需求的修复从 4 轮降至 2 轮，通过 5/5 项检查。[查看分歧](https://github.com/violet389/patchloop/blob/main/probe-question.md) · [查看复测结果](https://github.com/violet389/patchloop/blob/main/probe-verified.md)
 
 Python　/　LangGraph　/　AST　/　pytest　/　Docker
@@ -17,6 +19,8 @@ Python　/　LangGraph　/　AST　/　pytest　/　Docker
 ## [ITSupport Agent · 企业 IT 智能服务助手](https://github.com/violet389/itsupport-agent)
 
 [查看多事项操作界面](https://github.com/violet389/itsupport-agent/blob/main/team-demo.png) · [查看 14 组分派样例](https://github.com/violet389/itsupport-agent/blob/main/team-results.json)
+
+**哪些工单值得交给人工复核？** 在 657 条公开多语言测试工单上，加入字符特征后，七分类准确率从 80.97% 升至 82.95%。按训练集确定的分差阈值，578 条给出建议，其中 513 条正确，另有 79 条转人工。[查看去重结果与错误分析](https://github.com/violet389/itsupport-agent#公开工单分派) · [分派实现](https://github.com/violet389/itsupport-agent/blob/main/triage.py)
 
 **工单已送达，回执丢失怎么办？** 用户核对草稿后，工单和投递任务在同一事务提交。故障演练中，5 次并发确认只创建 1 张工单。模拟服务台收到 2 次投递，按事件 ID 去重后仅保存 1 条记录。[查看故障演练](https://github.com/violet389/itsupport-agent/blob/main/delivery-results.json) · [投递实现](https://github.com/violet389/itsupport-agent/blob/main/delivery.py)
 
