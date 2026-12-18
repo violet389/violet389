@@ -1,6 +1,14 @@
 # violet389　/　AI Agent 项目
 
-用 Python 和 LangGraph 实践两种多 Agent 协作方式。PatchLoop 让两个角色独立提名候选补丁，再由评审选择。ITSupport Agent 将多个请求并行分给不同领域的专员，每项由用户单独确认。两个项目都提供无需密钥的本地演示。也可选择 DeepSeek 驱动工具决策，接口协议已用模拟响应测试。
+用 Python 和 LangGraph 做了三个可以离线演示的 Agent 项目。DeltaTrace 检查数据分析中的重复计数，PatchLoop 识别通过测试但不符合需求的补丁，ITSupport Agent 处理多事项报修和工单确认。三个项目都能查看执行过程和评测记录。
+
+## [DeltaTrace · 电商指标异动分析 Agent](https://github.com/violet389/deltatrace-agent)
+
+**SQL 能跑通，为什么会把下降看成增长？** 在一组合成订单中，直接关联退款明细会重复计算订单金额，得到增长 3,246 元的结论。Agent 识别出 45 笔多次退款订单，先按订单汇总并独立对账，核实净销售额实际下降 6,709 元，再沿渠道和品类定位主要差额。
+
+[查看界面](https://github.com/violet389/deltatrace-agent/blob/main/preview.png) · [查看分析流程](https://github.com/violet389/deltatrace-agent/blob/main/agent.py) · [查看 30 组合成账本的离线对照](https://github.com/violet389/deltatrace-agent/blob/main/results.json)
+
+Python　/　LangGraph　/　SQLite　/　FastAPI　/　Pydantic
 
 ## [PatchLoop · Python 代码修复智能体](https://github.com/violet389/patchloop)
 
