@@ -10,21 +10,17 @@
 
 Python　/　LangGraph　/　SQLite　/　FastAPI　/　Pydantic
 
-## [PatchLoop · Python 代码修复智能体](https://github.com/violet389/patchloop)
+## [PatchLoop · Python 回归修复与误修拦截 Agent](https://github.com/violet389/patchloop)
 
-[查看提案与评审子图](https://github.com/violet389/patchloop/blob/main/team.py) · [查看单 Agent 与协作排序的离线对照](https://github.com/violet389/patchloop/blob/main/team-results.json)
+**四份补丁都通过原有测试，哪份才算对？** 在计费示例中，系统选取一组能区分候选公式的输入，请使用者核对金额。第一份补丁只通过 1/5 项独立验收，正确补丁通过 5/5。可下载候选补丁和新增的 pytest 回归断言。
 
-**一次失败后，怎样换策略？** 规划器可按上一轮的回归信号聚焦函数，也能用公开断言排除错误候选并扩大搜索范围。在五组离线样例里，时间段换算和装箱从候选耗尽变为一轮通过。面对两种都能通过公开测试的计费公式，系统暂停导出。[查看对照](https://github.com/violet389/patchloop#根据失败调整搜索) · [规划源码](https://github.com/violet389/patchloop/blob/main/planner.py)
+[查看交互演示与复现步骤](https://github.com/violet389/patchloop#一分钟复现) · [四份补丁的验收记录](https://github.com/violet389/patchloop/blob/main/results/billing.json) · [LangGraph 修复流程](https://github.com/violet389/patchloop/blob/main/patchloop.py)
 
-**评审前，候选里有正确答案吗？** 在 40 道 QuixBugs 公开题上，前 24 个候选包含参考实现的题数从 3 道增至 5 道。这项静态检查衡量生成范围。另用装箱案例跑完整流程，第一轮修复后通过 4/4 项测试。[逐题对照](https://github.com/violet389/patchloop#候选补丁覆盖率) · [装箱修复报告](https://github.com/violet389/patchloop/blob/main/batches-review.md)
+在 28 个自建整数计算缺陷上，直接采用首个符合样例的候选有 15 个通过全部留出输入。用业务函数模拟用户回答，追问并核对新输入后有 23 个通过，5 个暂停或无解。该对照离线运行，范围限于简单算术规则。[逐题结果](https://github.com/violet389/patchloop/blob/main/results/formulas.json)
 
-**两份补丁都通过了原测试，哪份才对？** 静态分析从公开断言中识别出两种可行的计费公式，找到能让它们分别输出 4 元和 5 元的输入。没有独立验收时暂停导出。有验收时，同一模糊需求的修复从 4 轮降至 2 轮，通过 5/5 项检查。[查看分歧](https://github.com/violet389/patchloop/blob/main/probe-question.md) · [查看复测结果](https://github.com/violet389/patchloop/blob/main/probe-verified.md)
+**真实仓库案例**　模型复现了 SymPy 生成器重复返回同一字典的问题，修改后通过官方验收。[复现脚本与补丁](https://github.com/violet389/patchloop/blob/main/results/replay-case.json) · [SWE-bench 评测与局限](https://github.com/violet389/patchloop/blob/main/INDUCTION.md)
 
 Python　/　LangGraph　/　AST　/　pytest　/　Docker
-
-**跨文件定位**　从库存台账追踪到可用量判断，逐轮记录新增失败、缺失用例与耗时。[查看六轮修复报告](https://github.com/violet389/patchloop/blob/main/inventory-review.md) · [GLM 提案与参考 AST 对照](https://github.com/violet389/patchloop/blob/main/live-results.json)
-
-[运行示例](https://github.com/violet389/patchloop#一分钟复现)　 · 　[工作流源码](https://github.com/violet389/patchloop/blob/main/patchloop.py)　 · 　[两个教学样例的对照结果](https://github.com/violet389/patchloop/blob/main/benchmark.json)
 
 ## [ITSupport Agent · 企业 IT 智能服务助手](https://github.com/violet389/itsupport-agent)
 
